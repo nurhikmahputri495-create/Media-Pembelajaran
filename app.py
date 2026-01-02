@@ -1,96 +1,188 @@
 import streamlit as st
-import math
 
-# Konfigurasi halaman
+# =========================
+# KONFIGURASI HALAMAN
+# =========================
 st.set_page_config(
-    page_title="Media Pembelajaran Fisika",
-    page_icon="⚡",
-    layout="centered"
+    page_title="Media Pembelajaran Fisika - GLB",
+    page_icon="📘",
+    layout="wide"
 )
 
-# Judul utama
-st.title("⚡ Media Pembelajaran Fisika")
-st.write("Aplikasi pembelajaran fisika berbasis **Streamlit**")
+st.title("📘 Media Pembelajaran Fisika")
+st.subheader("Topik: Gerak Lurus Beraturan (GLB)")
 
-# Sidebar navigasi
-menu = st.sidebar.selectbox(
-    "📚 Pilih Menu",
-    [
+# =========================
+# SIDEBAR NAVIGASI
+# =========================
+menu = st.sidebar.radio(
+    "📚 Navigasi Materi",
+    (
         "Beranda",
-        "Materi",
-        "Rumus",
-        "Contoh Soal",
-        "Kalkulator Fisika"
-    ]
+        "Pengertian GLB",
+        "Ciri-ciri GLB",
+        "Besaran Fisika GLB",
+        "Rumus-rumus GLB",
+        "Contoh Soal & Pembahasan",
+        "Kalkulator GLB"
+    )
 )
 
 # =========================
-# HALAMAN BERANDA
+# BERANDA
 # =========================
 if menu == "Beranda":
     st.header("👋 Selamat Datang")
     st.write("""
-    Aplikasi ini berisi **materi fisika**, **rumus penting**,  
-    **contoh soal**, serta **kalkulator fisika sederhana**.
+    Aplikasi ini merupakan **media pembelajaran fisika digital**
+    yang membahas **Gerak Lurus Beraturan (GLB)** secara lengkap.
 
-    Cocok untuk:
-    - Siswa SMA
-    - Mahasiswa
-    - Media ajar digital
+    Di dalam aplikasi ini terdapat:
+    - Penjelasan konsep GLB
+    - Ciri-ciri dan karakteristik GLB
+    - Besaran fisika yang terlibat
+    - Rumus-rumus GLB
+    - Contoh soal dan pembahasan
+    - Kalkulator GLB interaktif
     """)
 
 # =========================
-# HALAMAN MATERI
+# PENGERTIAN GLB
 # =========================
-elif menu == "Materi":
-    st.header("📘 Materi Fisika")
-    st.subheader("Gerak Lurus Beraturan (GLB)")
+elif menu == "Pengertian GLB":
+    st.header("📌 Pengertian Gerak Lurus Beraturan (GLB)")
     st.write("""
     **Gerak Lurus Beraturan (GLB)** adalah gerak suatu benda
-    pada lintasan lurus dengan **kecepatan tetap**.
+    yang bergerak pada **lintasan lurus** dengan **kecepatan tetap**
+    dalam selang waktu tertentu.
 
-    Ciri-ciri:
-    - Kecepatan konstan
-    - Percepatan = 0
-    - Grafik posisi terhadap waktu berupa garis lurus
+    Pada GLB, besar kecepatan benda **tidak berubah** dari waktu ke waktu,
+    sehingga percepatan benda adalah **nol (a = 0)**.
+
+    Contoh peristiwa GLB dalam kehidupan sehari-hari:
+    - Mobil yang melaju lurus di jalan tol dengan kecepatan tetap
+    - Kereta api yang bergerak lurus pada lintasan rel tanpa percepatan
+    - Orang berjalan lurus dengan kecepatan konstan
     """)
 
 # =========================
-# HALAMAN RUMUS
+# CIRI-CIRI GLB
 # =========================
-elif menu == "Rumus":
-    st.header("📐 Rumus Fisika")
+elif menu == "Ciri-ciri GLB":
+    st.header("📌 Ciri-ciri Gerak Lurus Beraturan")
+    st.write("""
+    Gerak Lurus Beraturan memiliki beberapa ciri utama, yaitu:
+    """)
 
+    st.markdown("""
+    - Benda bergerak pada lintasan lurus
+    - Kecepatan benda bernilai tetap (konstan)
+    - Percepatan benda sama dengan nol
+    - Jarak yang ditempuh berbanding lurus dengan waktu
+    - Grafik posisi terhadap waktu berbentuk garis lurus
+    """)
+
+# =========================
+# BESARAN FISIKA
+# =========================
+elif menu == "Besaran Fisika GLB":
+    st.header("📌 Besaran Fisika pada GLB")
+    st.write("""
+    Dalam Gerak Lurus Beraturan terdapat beberapa besaran fisika penting:
+    """)
+
+    st.subheader("1. Jarak (s)")
+    st.write("""
+    Jarak adalah panjang lintasan yang ditempuh oleh suatu benda
+    tanpa memperhatikan arah geraknya.
+    Satuan jarak dalam SI adalah **meter (m)**.
+    """)
+
+    st.subheader("2. Waktu (t)")
+    st.write("""
+    Waktu adalah lamanya suatu benda bergerak.
+    Satuan waktu dalam SI adalah **sekon (s)**.
+    """)
+
+    st.subheader("3. Kecepatan (v)")
+    st.write("""
+    Kecepatan adalah perbandingan antara jarak yang ditempuh
+    dengan waktu tempuh.
+    Satuan kecepatan dalam SI adalah **m/s**.
+    """)
+
+# =========================
+# RUMUS-RUMUS GLB
+# =========================
+elif menu == "Rumus-rumus GLB":
+    st.header("📐 Rumus-rumus Gerak Lurus Beraturan")
+
+    st.write("Rumus utama dalam GLB adalah:")
     st.latex(r"v = \frac{s}{t}")
-    st.write("Keterangan:")
-    st.write("- v = kecepatan (m/s)")
-    st.write("- s = jarak (m)")
-    st.write("- t = waktu (s)")
 
-# =========================
-# HALAMAN CONTOH SOAL
-# =========================
-elif menu == "Contoh Soal":
-    st.header("📝 Contoh Soal")
+    st.write("Dari rumus tersebut dapat diturunkan:")
+    st.latex(r"s = v \times t")
+    st.latex(r"t = \frac{s}{v}")
 
     st.write("""
-    Sebuah mobil bergerak lurus dengan jarak tempuh 100 m
-    dalam waktu 20 s.  
-    Tentukan kecepatan mobil tersebut!
+    Keterangan:
+    - v = kecepatan (m/s)
+    - s = jarak (m)
+    - t = waktu (s)
     """)
 
-    if st.button("Lihat Jawaban"):
-        st.success("Kecepatan = 100 / 20 = **5 m/s**")
+# =========================
+# CONTOH SOAL
+# =========================
+elif menu == "Contoh Soal & Pembahasan":
+    st.header("📝 Contoh Soal Gerak Lurus Beraturan")
+
+    st.subheader("Contoh Soal 1")
+    st.write("""
+    Sebuah mobil bergerak lurus dengan kecepatan tetap 20 m/s.
+    Tentukan jarak yang ditempuh mobil tersebut selama 15 sekon!
+    """)
+
+    if st.button("Tampilkan Pembahasan"):
+        st.write("""
+        Diketahui:
+        - v = 20 m/s
+        - t = 15 s
+
+        Ditanya:
+        - s = ?
+
+        Jawab:
+        s = v × t  
+        s = 20 × 15  
+        s = **300 meter**
+        """)
 
 # =========================
-# HALAMAN KALKULATOR
+# KALKULATOR GLB
 # =========================
-elif menu == "Kalkulator Fisika":
-    st.header("🧮 Kalkulator Kecepatan")
+elif menu == "Kalkulator GLB":
+    st.header("🧮 Kalkulator Gerak Lurus Beraturan")
 
-    jarak = st.number_input("Masukkan jarak (meter)", min_value=0.0)
-    waktu = st.number_input("Masukkan waktu (detik)", min_value=0.1)
+    pilihan = st.selectbox(
+        "Pilih yang ingin dihitung:",
+        ("Kecepatan (v)", "Jarak (s)", "Waktu (t)")
+    )
 
-    if st.button("Hitung Kecepatan"):
-        kecepatan = jarak / waktu
-        st.success(f"Kecepatan = **{kecepatan:.2f} m/s**")
+    if pilihan == "Kecepatan (v)":
+        s = st.number_input("Masukkan jarak (m)", min_value=0.0)
+        t = st.number_input("Masukkan waktu (s)", min_value=0.1)
+        if st.button("Hitung Kecepatan"):
+            st.success(f"Kecepatan = {s/t:.2f} m/s")
+
+    elif pilihan == "Jarak (s)":
+        v = st.number_input("Masukkan kecepatan (m/s)", min_value=0.0)
+        t = st.number_input("Masukkan waktu (s)", min_value=0.0)
+        if st.button("Hitung Jarak"):
+            st.success(f"Jarak = {v*t:.2f} meter")
+
+    elif pilihan == "Waktu (t)":
+        s = st.number_input("Masukkan jarak (m)", min_value=0.0)
+        v = st.number_input("Masukkan kecepatan (m/s)", min_value=0.1)
+        if st.button("Hitung Waktu"):
+            st.success(f"Waktu = {s/v:.2f} sekon")
